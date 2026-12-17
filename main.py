@@ -302,7 +302,7 @@ def owl():
     stamp_path([(322, 596), (352, 520)], 13, TEAL_D)   # neck strap
     stamp_path([(478, 596), (448, 520)], 13, TEAL_D)
     rect(356, 716, 88, 66, TEAL_D)
-    heart(400, 664, 30, -8, CORAL)
+    heart(336, 664, 26, -8, CORAL)
     # left wing resting, right wing reaching out to pour
     ellipse(216, 640, 52, 118, BROWN_D)
     stamp_path([(548, 612), (636, 560), (700, 512)], 34, BROWN, r_end=24)
@@ -356,6 +356,28 @@ def owl():
     ellipse(cx + 76, 410, 44, 30, FACE)
     arc(cx + 76, 424, 40, 22, 8, 172, 9, INK)
     ellipse(cx + 88, 434, 6, 5, MILK)
+    # tiny chick asleep in the apron pocket, mini nightcap askew
+    ellipse(400, 702, 36, 32, (196, 150, 104))
+    ellipse(387, 696, 18, 16, FACE)
+    ellipse(413, 696, 18, 16, FACE)
+    arc(387, 696, 10, 8, 15, 165, 4, INK)
+    arc(413, 696, 10, 8, 15, 165, 4, INK)
+    ellipse(400, 709, 7, 6, GOLD)
+    ellipse(374, 708, 9, 6, BLUSH)
+    ellipse(426, 708, 9, 6, BLUSH)
+    poly([(370, 684), (388, 650), (405, 676), (432, 680), (430, 693),
+          (398, 682)], (84, 110, 160))
+    ellipse(384, 648, 11, 11, GOLD)
+    rect(356, 732, 88, 50, TEAL_D)                       # pocket front
+    # hanging OPEN sign in the window, slightly crooked like the heart
+    stamp_path([(150, 196), (196, 232)], 3, INK)
+    stamp_path([(238, 196), (216, 232)], 3, INK)
+    poly([(142, 238), (268, 226), (274, 292), (148, 304)], WOOD_D)
+    poly([(152, 246), (258, 236), (262, 284), (156, 294)], CREAM)
+    for i, wlen in enumerate((64, 44)):
+        rect(176, 254 + i * 18, wlen, 8, CORAL_D)
+    # lamp glow washing the scene
+    ellipse_a(502, 420, 330, 330, (255, 230, 170), 0.13)
     # floating Zzz, growing as they drift up-right
     for zx, zy, s in ((560, 330, 17), (606, 272, 24), (664, 200, 33)):
         stamp_path([(zx - s, zy - s), (zx + s, zy - s), (zx - s, zy + s),
@@ -394,6 +416,11 @@ def pitcher_and_mug():
                for t in (i / 24 for i in range(25))]
         stamp_path(pts, 5, (242, 228, 202), r_end=3)
     heart(634, 540, 18, -18, (242, 228, 202), droop=0.45)
+    # sparkles celebrating the crooked masterpiece
+    for sx, sy, s in ((612, 640, 16), (862, 628, 13), (760, 600, 11)):
+        poly([(sx, sy - s), (sx + s // 4, sy - s // 4), (sx + s, sy),
+              (sx + s // 4, sy + s // 4), (sx, sy + s), (sx - s // 4, sy + s // 4),
+              (sx - s, sy), (sx - s // 4, sy - s // 4)], GOLD)
     # milk droplets splashed on the counter
     for dx, dy, r in ((-196, 128, 9), (-160, 152, 6), (188, 140, 7)):
         ellipse(742 + dx, 800 + dy, r, r * 0.6, MILK)
