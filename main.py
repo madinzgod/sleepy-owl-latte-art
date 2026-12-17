@@ -224,6 +224,24 @@ def cafe():
     for dx, r in ((-52, 30), (-18, 40), (20, 42), (54, 28)):
         ellipse(150 + dx, 866 - abs(dx) // 6, r, r * 0.72, (216, 148, 78))
         arc(150 + dx, 862 - abs(dx) // 6, r * 0.55, r * 0.4, 200, 340, 5, (176, 108, 52))
+    # string lights sagging across the top-right wall
+    pts = [(560 + i * 22, 44 + 34 * math.sin(i / 20 * math.pi)) for i in range(21)]
+    stamp_path(pts, 3, INK)
+    for i in range(1, 20, 2):
+        bx, by = pts[i]
+        ellipse(bx, by + 14, 10, 13, GOLD if i % 4 == 1 else CORAL)
+        ellipse_a(bx, by + 14, 24, 24, (255, 220, 150), 0.20)
+    # alarm clock on the counter: 6-ish, the enemy of sleep
+    ellipse(356, 918, 52, 16, WOOD_D)
+    ellipse(308, 856, 20, 20, GOLD)
+    ellipse(404, 856, 20, 20, GOLD)
+    ellipse(356, 886, 56, 56, CORAL)
+    ellipse(356, 886, 46, 46, CREAM)
+    stamp_path([(356, 886), (356, 852)], 6, INK)
+    stamp_path([(356, 886), (384, 900)], 6, INK)
+    ellipse(356, 886, 7, 7, CORAL_D)
+    stamp_path([(326, 932), (316, 952)], 7, INK)
+    stamp_path([(386, 932), (396, 952)], 7, INK)
     # potted plant by the window
     poly([(96, 796), (158, 796), (148, 742), (106, 742)], CORAL_D)
     for dx, dy in ((-26, -46), (0, -66), (28, -44), (-12, -30), (16, -28)):
@@ -278,6 +296,36 @@ def owl():
     arc(cx + 76, 458, 30, 16, 20, 160, 5, (214, 168, 140))
     for dx in (-30, 0, 30):
         stamp_path([(cx + 76 + dx, 428), (cx + 76 + dx * 1.25, 442)], 4, INK)
+    # drooping nightcap over the left tuft, pompom dangling by the cheek
+    poly([(262, 318), (300, 196), (352, 252), (452, 262), (470, 318),
+          (380, 292), (310, 300)], (84, 110, 160))
+    stamp_path([(262, 318), (330, 296), (470, 318)], 15, (64, 88, 134))
+    stamp_path([(300, 196), (252, 268), (238, 348)], 17, (84, 110, 160), r_end=13)
+    ellipse(236, 368, 27, 27, GOLD)
+    for dx, dy in ((-14, -8), (12, -14), (16, 10), (-10, 14), (0, 0)):
+        ellipse(236 + dx, 368 + dy, 13, 13, (252, 210, 120))
+    for sx, sy in ((330, 262), (392, 278), (428, 296)):
+        ellipse(sx, sy, 7, 7, GOLD)                      # cap stars
+    # nodding-off motion arcs beside the head
+    arc(cx - 196, 380, 30, 52, 120, 240, 6, TEAL_D)
+    arc(cx - 226, 380, 30, 74, 125, 235, 6, (120, 170, 164))
+    # foam mustache: the pour splashed back onto the sleepy face
+    ellipse(cx + 34, 522, 30, 13, MILK)
+    ellipse(cx - 34, 522, 30, 13, MILK)
+    ellipse(cx + 62, 514, 12, 10, MILK)
+    # apron name tag + spoon peeking from the pocket
+    rect(452, 640, 52, 30, CREAM)
+    rect(460, 650, 36, 6, TEAL_D)
+    rect(460, 660, 24, 5, (170, 170, 160))
+    stamp_path([(420, 716), (436, 676)], 6, STEEL_D)
+    ellipse(438, 668, 12, 16, STEEL)
+    # feather scallop texture across wings and belly sides
+    for row, yy in enumerate((560, 612, 664)):
+        for xx in range(238, 300, 30):
+            arc(xx + (row % 2) * 14, yy, 15, 11, 15, 165, 4, BROWN)
+    for row, yy in enumerate((540, 592)):
+        for xx in range(492, 548, 28):
+            arc(xx + (row % 2) * 12, yy, 14, 10, 15, 165, 4, BROWN_L)
     # floating Zzz, growing as they drift up-right
     for zx, zy, s in ((560, 330, 17), (606, 272, 24), (664, 200, 33)):
         stamp_path([(zx - s, zy - s), (zx + s, zy - s), (zx - s, zy + s),
@@ -324,10 +372,30 @@ def pitcher_and_mug():
     ellipse(702, 852, 13, 16, MILK)
 
 
+def finish():
+    # vignette + deterministic paper grain for a printed-storybook feel
+    for i in range(28):
+        a = 0.012 * i
+        _span_alpha(i * 2, 0, SW - 1, (90, 50, 30), a * 0.6)
+        _span_alpha(SH - 1 - i * 2, 0, SW - 1, (90, 50, 30), a * 0.6)
+        _span_alpha(0, 0, 0, (90, 50, 30), 0.0)
+    seed = 1234567
+    for _ in range(26000):
+        seed = (seed * 1103515245 + 12345) % (1 << 31)
+        x = seed % SW
+        seed = (seed * 1103515245 + 12345) % (1 << 31)
+        y = seed % SH
+        i = (y * SW + x) * 3
+        d = 7 if seed % 2 else -7
+        for c in range(3):
+            buf[i + c] = max(0, min(255, buf[i + c] + d))
+
+
 def main():
     cafe()
     owl()
     pitcher_and_mug()
+    finish()
     out = "/output/entry.png"
     try:
         os.makedirs("/output", exist_ok=True)
