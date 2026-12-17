@@ -55,6 +55,27 @@ def _span(y, x0, x1, col):
     buf[i:i + len(row)] = row
 
 
+def _span_alpha(y, x0, x1, col, a):
+    if y < 0 or y >= SH:
+        return
+    x0 = max(0, x0)
+    x1 = min(SW - 1, x1)
+    for x in range(x0, x1 + 1):
+        i = (y * SW + x) * 3
+        buf[i] = int(buf[i] * (1 - a) + col[0] * a)
+        buf[i + 1] = int(buf[i + 1] * (1 - a) + col[1] * a)
+        buf[i + 2] = int(buf[i + 2] * (1 - a) + col[2] * a)
+
+
+def ellipse_a(cx, cy, rx, ry, col, a):
+    for yy in range(int((cy - ry) * SS), int((cy + ry) * SS) + 1):
+        t = ((yy / SS) - cy) / ry
+        if abs(t) > 1:
+            continue
+        dx = rx * math.sqrt(1 - t * t)
+        _span_alpha(yy, int((cx - dx) * SS), int((cx + dx) * SS), col, a)
+
+
 def rect(x, y, w, h, col):
     for yy in range(int(y * SS), int((y + h) * SS)):
         _span(yy, int(x * SS), int((x + w) * SS) - 1, col)
@@ -155,7 +176,19 @@ def write_png(path):
 
 
 def cafe():
-    rect(0, 0, W, H, WALL)
+    # warm vertical gradient wall, dawn light pooling top-left
+    for i in range(64):
+        t = i / 63
+        col = tuple(int(WALL[c] * (1 - t) + WALL_D[c] * t) for c in range(3))
+        rect(0, i * 16, W, 17, col)
+    ellipse_a(200, 220, 340, 300, (255, 236, 190), 0.35)
+    ellipse_a(880, 860, 420, 320, (120, 70, 40), 0.18)
+    # chalk menu board, centre-top: sleepy specials
+    rect(306, 54, 150, 118, WOOD_D)
+    rect(317, 65, 128, 96, (62, 74, 70))
+    for i, wlen in enumerate((82, 100, 64, 88)):
+        rect(330, 86 + i * 20, wlen, 6, (238, 240, 226))
+    heart(430, 80, 12, -14, (246, 190, 92), droop=0.4)
     # arched morning window, left
     rect(56, 120, 250, 430, WOOD_D)
     ellipse(181, 122, 125, 105, WOOD_D)
@@ -185,6 +218,16 @@ def cafe():
     rect(0, 800, W, 26, WOOD_L)
     for x in range(40, W, 150):
         rect(x, 850, 90, 8, WOOD_D)
+    # croissant on a plate, counter left: breakfast nobody ordered yet
+    ellipse(150, 902, 108, 24, WOOD_D)
+    ellipse(150, 892, 100, 22, CREAM)
+    for dx, r in ((-52, 30), (-18, 40), (20, 42), (54, 28)):
+        ellipse(150 + dx, 866 - abs(dx) // 6, r, r * 0.72, (216, 148, 78))
+        arc(150 + dx, 862 - abs(dx) // 6, r * 0.55, r * 0.4, 200, 340, 5, (176, 108, 52))
+    # potted plant by the window
+    poly([(96, 796), (158, 796), (148, 742), (106, 742)], CORAL_D)
+    for dx, dy in ((-26, -46), (0, -66), (28, -44), (-12, -30), (16, -28)):
+        ellipse(127 + dx, 742 + dy, 16, 26, LEAF)
 
 
 def owl():
@@ -228,6 +271,17 @@ def owl():
     # feet on the counter
     ellipse(330, 828, 44, 16, GOLD)
     ellipse(472, 828, 44, 16, GOLD)
+    # soft body shading + rim light from the window
+    ellipse_a(cx + 150, cy + 60, 52, 190, BROWN_D, 0.22)
+    arc(cx, cy, 194, 236, 145, 205, 5, (226, 178, 128))
+    # heavier droop: eye-bag under the half-shut eye, lashes
+    arc(cx + 76, 458, 30, 16, 20, 160, 5, (214, 168, 140))
+    for dx in (-30, 0, 30):
+        stamp_path([(cx + 76 + dx, 428), (cx + 76 + dx * 1.25, 442)], 4, INK)
+    # floating Zzz, growing as they drift up-right
+    for zx, zy, s in ((560, 330, 17), (606, 272, 24), (664, 200, 33)):
+        stamp_path([(zx - s, zy - s), (zx + s, zy - s), (zx - s, zy + s),
+                    (zx + s, zy + s)], max(4, s // 4), TEAL_D)
 
 
 def pitcher_and_mug():
@@ -252,9 +306,19 @@ def pitcher_and_mug():
     ellipse(742, 702, 178, 54, CORAL_D)
     ellipse(742, 700, 162, 46, COFFEE)
     ellipse(742, 698, 138, 36, COFFEE_D)
-    heart(728, 696, 72, -15, MILK, droop=0.38, yscale=0.60)
-    ellipse(820, 712, 13, 7, MILK)                         # stray blob
-    ellipse(652, 714, 9, 5, MILK)
+    heart(724, 694, 86, -24, MILK, droop=0.58, yscale=0.58)
+    ellipse(828, 714, 15, 8, MILK)                         # stray blobs
+    ellipse(640, 716, 10, 6, MILK)
+    ellipse(776, 726, 8, 5, MILK)
+    # steam curls rising off the latte, one curls into a tiny heart
+    for sx, ph in ((640, 0.0), (700, 1.6)):
+        pts = [(sx + 16 * math.sin(ph + t * 2.6), 664 - t * 92)
+               for t in (i / 24 for i in range(25))]
+        stamp_path(pts, 5, (242, 228, 202), r_end=3)
+    heart(634, 540, 18, -18, (242, 228, 202), droop=0.45)
+    # milk droplets splashed on the counter
+    for dx, dy, r in ((-196, 128, 9), (-160, 152, 6), (188, 140, 7)):
+        ellipse(742 + dx, 800 + dy, r, r * 0.6, MILK)
     # foam drip escaping down the mug front
     stamp_path([(688, 730), (684, 788), (692, 836)], 11, MILK, r_end=7)
     ellipse(702, 852, 13, 16, MILK)
