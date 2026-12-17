@@ -378,6 +378,24 @@ def owl():
         rect(176, 254 + i * 18, wlen, 8, CORAL_D)
     # lamp glow washing the scene
     ellipse_a(502, 420, 330, 330, (255, 230, 170), 0.13)
+    # dawn birds outside the window, awake so the owl does not have to be
+    for bx, by, s in ((118, 226, 15), (196, 196, 12), (252, 248, 10)):
+        arc(bx - s, by, s, s * 0.62, 200, 340, 5, (150, 104, 70))
+        arc(bx + s, by, s, s * 0.62, 200, 340, 5, (150, 104, 70))
+    # sugar cubes + spoon on the saucer
+    for dx, dy in ((-168, 918), (-138, 928)):
+        poly([(742 + dx, dy), (742 + dx + 26, dy - 8), (742 + dx + 26, dy + 16),
+              (742 + dx, dy + 24)], MILK)
+    stamp_path([(880, 952), (946, 934)], 6, STEEL_D)
+    ellipse(958, 932, 17, 11, STEEL)
+    # bunting flags under the menu board
+    pts = [(306 + i * 16, 186 + 12 * math.sin(i / 9 * math.pi)) for i in range(10)]
+    stamp_path(pts, 3, INK)
+    for i in range(9):
+        x0, y0 = pts[i]
+        x1, y1 = pts[i + 1]
+        poly([(x0, y0), (x1, y1), ((x0 + x1) / 2, max(y0, y1) + 24)],
+             (CORAL, GOLD, TEAL)[i % 3])
     # floating Zzz, growing as they drift up-right
     for zx, zy, s in ((560, 330, 17), (606, 272, 24), (664, 200, 33)):
         stamp_path([(zx - s, zy - s), (zx + s, zy - s), (zx - s, zy + s),
