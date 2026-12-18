@@ -501,6 +501,42 @@ def dream_and_customer():
     ellipse(469, 868, 16, 5, (220, 204, 178))
 
 
+def latte_face_and_blanket():
+    # v8 payoff: the crooked heart foam resolves into a sleepy owl face,
+    # and the barista has dragged its own blanket + pillow to work.
+    # foam owl face inside the heart on the latte surface
+    ellipse(706, 688, 17, 10, COFFEE_D)
+    ellipse(752, 684, 17, 10, COFFEE_D)
+    arc(706, 688, 11, 7, 15, 165, 4, MILK)
+    arc(752, 684, 11, 7, 15, 165, 4, MILK)
+    poly([(722, 696), (738, 694), (730, 706)], GOLD)   # foam beak
+    ellipse(672, 700, 10, 6, BLUSH)
+    ellipse(786, 696, 10, 6, BLUSH)
+    # striped blanket draped over the owl's left shoulder, trailing down
+    poly([(238, 452), (348, 512), (340, 768), (222, 724), (214, 548)],
+         (84, 110, 160))
+    poly([(238, 452), (348, 512), (344, 560), (228, 506)], (104, 132, 182))
+    for i, yy in enumerate((566, 622, 678, 726)):
+        stamp_path([(232 + i * 4, yy), (338 - i * 2, yy + 30)], 7,
+                   GOLD if i % 2 else CORAL)
+    for fx in range(238, 336, 18):                     # blanket fringe
+        stamp_path([(fx, 752), (fx - 4, 782)], 5, GOLD)
+    # pillow squashed on the counter under the resting left wing
+    ellipse(188, 792, 70, 30, (232, 214, 188))
+    ellipse(188, 784, 60, 24, CREAM)
+    arc(188, 784, 46, 17, 10, 170, 4, (214, 192, 164))
+    # second customer joins the queue: sleepy chick with its own tiny cup
+    ellipse(576, 918, 34, 10, WOOD_D)
+    ellipse(576, 880, 27, 24, GOLD)
+    ellipse(562, 860, 16, 15, GOLD)
+    poly([(548, 862), (532, 868), (550, 874)], CORAL_D)
+    arc(562, 858, 8, 6, 15, 165, 4, INK)
+    stamp_path([(568, 902), (564, 916)], 5, INK)
+    stamp_path([(586, 902), (592, 916)], 5, INK)
+    rect(530, 884, 26, 20, TEAL)
+    arc(560, 894, 7, 8, -80, 80, 4, TEAL)
+
+
 def finish():
     # vignette + deterministic paper grain for a printed-storybook feel
     for i in range(28):
@@ -525,6 +561,7 @@ def main():
     owl()
     pitcher_and_mug()
     dream_and_customer()
+    latte_face_and_blanket()
     finish()
     out = "/output/entry.png"
     try:
