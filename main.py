@@ -456,6 +456,51 @@ def pitcher_and_mug():
     ellipse(702, 852, 13, 16, MILK)
 
 
+def dream_and_customer():
+    # v7 story layer: the owl dreams of bed while reality queues up.
+    # dream bubble drifting from the nightcap toward the top centre
+    for bx, by, r in ((512, 300, 16), (548, 252, 24), (596, 196, 34)):
+        ellipse_a(bx, by, r, r * 0.82, (214, 228, 244), 0.75)
+        ellipse(bx, by, r, r * 0.82, (232, 240, 250))
+    ellipse(716, 150, 118, 86, (226, 236, 248))
+    ellipse(716, 150, 106, 75, (58, 66, 104))          # night inside dream
+    for sx, sy in ((648, 108), (690, 88), (756, 96), (788, 132), (668, 150)):
+        ellipse(sx, sy, 4, 4, GOLD)                    # dream stars
+    arc(786, 116, 24, 24, 70, 300, 10, GOLD)           # crescent moon
+    # mini owl tucked in bed inside the dream, only head + blanket show
+    rect(632, 128, 34, 52, CREAM)                      # pillow behind head
+    ellipse(680, 148, 36, 32, BROWN)
+    ellipse(667, 144, 16, 15, FACE)
+    ellipse(693, 144, 16, 15, FACE)
+    arc(667, 144, 9, 7, 15, 165, 4, INK)
+    arc(693, 144, 9, 7, 15, 165, 4, INK)
+    ellipse(680, 157, 7, 6, GOLD)
+    rect(640, 176, 152, 36, (84, 110, 160))            # blanket over body
+    for i in range(4):
+        ellipse(664 + i * 36, 194, 7, 7, GOLD)
+    # alarm clock now ringing hard: motion arcs + bell shake marks
+    for r in (80, 102):
+        arc(356, 886, r, r, 215, 285, 5, CORAL_D)
+        arc(356, 886, r, r, 255, 325, 5, CORAL_D)
+    for dx, dy in ((-84, -58), (84, -58), (-96, -10), (96, -10)):
+        stamp_path([(356 + dx, 886 + dy), (356 + dx * 1.18, 886 + dy * 1.25)],
+                   6, INK)
+    # first customer: tiny bird on the counter, empty cup, tapping foot
+    ellipse(520, 906, 44, 12, WOOD_D)
+    ellipse(516, 862, 34, 30, (110, 168, 196))
+    ellipse(500, 838, 20, 18, (110, 168, 196))
+    poly([(482, 840), (462, 848), (484, 854)], GOLD)   # beak
+    ellipse(496, 834, 5, 5, INK)
+    arc(516, 862, 20, 15, 20, 160, 5, (80, 132, 160))
+    stamp_path([(506, 890), (500, 908)], 5, INK)
+    stamp_path([(528, 890), (540, 904)], 5, INK)       # tapping foot raised
+    for r in (16, 26):
+        arc(548, 908, r, r * 0.5, 300, 30, 4, WOOD_D)
+    rect(452, 866, 34, 26, CREAM)                      # empty cup waiting
+    arc(492, 879, 9, 10, -80, 80, 5, CREAM)
+    ellipse(469, 868, 16, 5, (220, 204, 178))
+
+
 def finish():
     # vignette + deterministic paper grain for a printed-storybook feel
     for i in range(28):
@@ -479,6 +524,7 @@ def main():
     cafe()
     owl()
     pitcher_and_mug()
+    dream_and_customer()
     finish()
     out = "/output/entry.png"
     try:
